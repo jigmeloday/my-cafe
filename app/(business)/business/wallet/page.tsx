@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { FormMessage } from "@/components/shared/form-message";
 import { requireRole } from "@/lib/session";
 import { getPaymentProvider } from "@/services/payment/payment.provider";
 import { walletService } from "@/services/wallet/wallet.service";
@@ -13,7 +14,8 @@ import { recentTransactions } from "./utils/wallet.utils";
 
 export const metadata: Metadata = { title: "Wallet — Nook business" };
 
-export default async function WalletPage() {
+export default async function WalletPage({ searchParams }: PageProps<"/business/wallet">) {
+  const { paid } = await searchParams;
   const user = await requireRole("BUSINESS_OWNER");
   const { balance, rows } = await walletService.overview(user);
 
@@ -23,6 +25,7 @@ export default async function WalletPage() {
         <h1>{WALLET_COPY.title}</h1>
         <p className="text-sm text-muted-foreground">{WALLET_COPY.subtitle}</p>
       </header>
+      {paid === "1" && <FormMessage tone="success">{WALLET_COPY.paidNotice}</FormMessage>}
       <BalanceCard balance={balance} />
       <section
         id="buy"

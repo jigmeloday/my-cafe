@@ -60,6 +60,7 @@ export const WALLET_COPY = {
   supportText: "We're still connecting online payment. Until then, contact our support team to buy coins: tell us how many you need and we'll add them to your wallet.",
   supportAction: "Contact support",
   supportEmail: "Or email",
+  paidNotice: "Thank you! Your payment is being confirmed. Your coins appear below within a minute. If they don't, contact our support team.",
   priceListHint: "Prices for reference. Coins are added to your wallet by our team once payment is arranged.",
   best: "Best value",
   usesTitle: "What coins are for",

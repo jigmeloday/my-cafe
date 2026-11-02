@@ -1,7 +1,9 @@
+import { wonsProvider } from "./wons.provider";
+
 /**
- * The seam for taking payment. Nothing is connected yet: when a provider is chosen, write one class that
- * implements `PaymentProvider`, return it from `getPaymentProvider()`, and add its webhook route that
- * calls `walletService.creditPurchase(businessId, coins, paymentId)`. Nothing else needs to change.
+ * The seam for taking payment: a provider implements `PaymentProvider`, `getPaymentProvider()` returns it, and its
+ * webhook route calls `walletService.creditPurchase(businessId, coins, paymentId)`. Wons is the provider; it is on
+ * once `WON_PAYMENT_KEY` is set.
  */
 export interface CheckoutRequest {
   businessId: string;
@@ -20,5 +22,5 @@ export interface PaymentProvider {
 
 /** The configured provider, or null while payments aren't connected. */
 export function getPaymentProvider(): PaymentProvider | null {
-  return null;
+  return process.env.WON_PAYMENT_KEY && process.env.WON_PAYMENT_WEBHOOK ? wonsProvider : null;
 }
