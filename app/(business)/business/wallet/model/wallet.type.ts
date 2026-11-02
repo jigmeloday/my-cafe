@@ -15,3 +15,13 @@ export interface CoinTransaction {
 export interface TransactionRow extends CoinTransaction {
   balanceAfter: number;
 }
+
+/** A purchase started but not yet confirmed by the payment provider. */
+export interface PendingPurchase {
+  id: string;
+  coins: number;
+  /** In minor units (chhertum). */
+  amountMinor: number;
+  /** Local date-time "YYYY-MM-DDTHH:mm". */
+  date: string;
+}

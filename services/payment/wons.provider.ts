@@ -42,11 +42,11 @@ export const wonsProvider: PaymentProvider = {
     const reference = purchaseReference(businessId, coins);
     // Wons only returns people to an https address, so on a local http site they stay on Wons' page after paying.
     const back = returnUrl.startsWith("https://") ? { successUrl: `${returnUrl}?paid=1`, cancelUrl: returnUrl } : {};
-    const { session } = await call<{ session: { url: string } }>("/checkout/sessions", {
+    const { session } = await call<{ session: { id: string; url: string } }>("/checkout/sessions", {
       method: "POST",
       idempotencyKey: reference,
       body: JSON.stringify({ amountMinor, reference, ...back }),
     });
-    return { url: session.url };
+    return { url: session.url, id: session.id };
   },
 };

@@ -16,8 +16,8 @@ export interface CheckoutRequest {
 
 export interface PaymentProvider {
   name: string;
-  /** Starts a payment and returns the provider's page to send the person to. */
-  createCheckout(request: CheckoutRequest): Promise<{ url: string }>;
+  /** Starts a payment and returns the provider's page to send the person to, and its id for the checkout. */
+  createCheckout(request: CheckoutRequest): Promise<{ url: string; id: string }>;
 }
 
 /** The configured provider, or null while payments aren't connected. */

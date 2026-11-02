@@ -1,4 +1,5 @@
-import type { CoinTransaction, TransactionRow } from "@/app/(business)/business/wallet/model/wallet.type";
+import type { CoinTransaction, PendingPurchase, TransactionRow } from "@/app/(business)/business/wallet/model/wallet.type";
+import { coinPurchaseRepository } from "@/server/repositories/coin-purchase.repository";
 import { businessRepository } from "@/server/repositories/business.repository";
 import { walletRepository } from "@/server/repositories/wallet.repository";
 
@@ -39,6 +40,14 @@ export const walletService = {
         balanceAfter: t.balanceAfter,
       })),
     };
+  },
+
+  /** Purchases that are paid for on the provider's side but not confirmed to us yet, newest first. */
+  async pendingPurchases(owner: { id: string }): Promise<PendingPurchase[]> {
+    const business = await businessRepository.findByOwner(owner.id);
+    if (!business) return [];
+    const pending = await coinPurchaseRepository.pending(business.id);
+    return pending.map((p) => ({ id: p.id, coins: p.coins, amountMinor: p.amountMinor, date: toBhutanTime(p.createdAt) }));
   },
 
   /**

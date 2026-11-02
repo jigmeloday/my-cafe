@@ -7,6 +7,7 @@ import { walletService } from "@/services/wallet/wallet.service";
 
 import { BalanceCard } from "./components/balance-card";
 import { CoinPurchase } from "./components/coin-purchase";
+import { PendingPurchases } from "./components/pending-purchases";
 import { CoinUses } from "./components/coin-uses";
 import { RecentActivity } from "./components/recent-activity";
 import { WALLET_COPY } from "./constant/wallet.constant";
@@ -17,7 +18,10 @@ export const metadata: Metadata = { title: "Wallet — Nook business" };
 export default async function WalletPage({ searchParams }: PageProps<"/business/wallet">) {
   const { paid } = await searchParams;
   const user = await requireRole("BUSINESS_OWNER");
-  const { balance, rows } = await walletService.overview(user);
+  const [{ balance, rows }, pendingPurchases] = await Promise.all([
+    walletService.overview(user),
+    walletService.pendingPurchases(user),
+  ]);
 
   return (
     <div className="space-y-8">
@@ -26,6 +30,7 @@ export default async function WalletPage({ searchParams }: PageProps<"/business/
         <p className="text-sm text-muted-foreground">{WALLET_COPY.subtitle}</p>
       </header>
       {paid === "1" && <FormMessage tone="success">{WALLET_COPY.paidNotice}</FormMessage>}
+      <PendingPurchases purchases={pendingPurchases} />
       <BalanceCard balance={balance} />
       <section
         id="buy"

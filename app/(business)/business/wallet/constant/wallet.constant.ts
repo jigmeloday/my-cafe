@@ -44,6 +44,9 @@ export const COIN_USES = [
 
 export const LOW_BALANCE = 100;
 export const RECENT_COUNT = 5;
+/** How often a page with a pending purchase asks the server to check it, and how many times before it stops. */
+export const CHECK_EVERY_MS = 8000;
+export const MAX_AUTO_CHECKS = 40;
 
 export const WALLET_COPY = {
   title: "Wallet",
@@ -67,4 +70,10 @@ export const WALLET_COPY = {
   recentTitle: "Recent activity",
   viewAll: "View all",
   noActivity: "No activity yet.",
+  pendingTitle: "Waiting for payment",
+  pendingItem: (coins: string) => `Buying ${coins} coins`,
+  pendingBadge: "Pending",
+  pendingHint: "Your coins are added as soon as the payment is confirmed. This usually takes under a minute.",
+  checkNow: "Check now",
+  checking: "Checking…",
 };

@@ -124,6 +124,12 @@ enum PromotionStatus {
   ENDED
 }
 
+enum PurchaseStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
 enum CoinTransactionType {
   PURCHASE
   PUBLISH
@@ -242,6 +248,7 @@ model Business {
   updatedAt        DateTime          @updatedAt
   promotions       Promotion[]
   wallet           Wallet?
+  coinPurchases    CoinPurchase[]
   banners          Banner[]
   events           BusinessEvent[]
   featuredBookings FeaturedBooking[]
@@ -636,4 +643,22 @@ model ContactMessage {
   createdAt   DateTime      @default(now())
 
   @@index([status, createdAt])
+}
+
+/// A coin purchase from the moment checkout starts until the payment provider confirms it. The coins themselves
+/// are only added by the wallet (see CoinTransaction.reference); this row is what the business sees while it waits.
+model CoinPurchase {
+  id          String         @id @default(cuid())
+  businessId  String
+  business    Business       @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  coins       Int
+  /// What the coins cost, in minor units.
+  amountMinor Int
+  status      PurchaseStatus @default(PENDING)
+  /// The payment provider\'s checkout id. Unique: one row per checkout.
+  providerRef String         @unique
+  createdAt   DateTime       @default(now())
+  paidAt      DateTime?
+
+  @@index([businessId, status, createdAt])
 }
